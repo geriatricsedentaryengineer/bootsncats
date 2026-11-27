@@ -64,8 +64,9 @@ Note: the mic recognizes which sound you made and when. It can't measure the rea
 * **Timing:** articulation runs in ~4 ms control chunks that are streamed to the AudioWorklet through a jitter buffer, so the beat timing doesn't depend on display frame rate.
 * **Output:** a close-miked beatbox chain (proximity bass, presence, saturation, compression and a small room). The sonogram taps the dry signal on a log-frequency axis.
 
+
 # References
 
-- https://x.com/kaloyaan/status/2122035106600874442
+- https://x.com/kaloyaan/status/2122035106600874442 (make demo like this)
 - https://aistudio.google.com/apps/d65b7cc3-b6d6-4724-b241-6f3fa22a2d9e?showAssistant=true&showPreview=true
 - chnage ui: https://x.com/nicu_tsx/status/2122370942009524620?s=20
