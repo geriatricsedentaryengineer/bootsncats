@@ -1,4 +1,4 @@
-# BootsNCats — Inside a Beatboxer's Voice
+# BootsNCats
 
 An interactive anatomy plate of a human beatboxer (head, neck and chest in midsagittal section) wired to a real-time physical model of the voice. Every kick, snare, hi-hat, click, lip roll and hum is made by moving the lips, tongue, soft palate, larynx, vocal folds and lungs. Nothing is sampled.
 
