@@ -1,8 +1,0 @@
-{
-  "name": "BootsNCats \u2014 Inside a Beatboxer's Voice",
-  "description": "Interactive midsagittal anatomical section and real-time physical-modeling WebAudio beatbox instrument: lips, tongue, soft palate, larynx, vocal folds and lungs produce every kick, snare, hi-hat, click and hum.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
