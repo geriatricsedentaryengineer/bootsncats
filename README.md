@@ -22,8 +22,3 @@ https://github.com/user-attachments/assets/da2201bc-db70-48f3-a9b2-99e45556dc08
 ## License
 
 MIT
-
-
-# References
-
--  
