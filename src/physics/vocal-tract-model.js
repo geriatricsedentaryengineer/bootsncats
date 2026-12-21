@@ -680,10 +680,10 @@ export class VocalTractModel {
     const isPortrait = width < 900 || height > width * 1.05;
     const withLabels = !isPortrait && st.w >= 700;
     const labelRoom = withLabels ? 380 : 16;
-    // Figure spans design x 100..666 (incl. glottis inset) and y 40..880 -> norm 1.23 x 1.83
-    const scale = Math.max(140, Math.min((st.w - labelRoom) / 1.24, (st.h - 12) / 1.84));
+    // Figure spans design x 100..666 (incl. glottis inset) and y 30..900 -> norm 1.23 x 1.89
+    const scale = Math.max(140, Math.min((st.w - labelRoom) / 1.24, (st.h - 12) / 1.89));
     const cx = st.x + st.w * 0.5 - 0.06 * scale;
-    const cy = st.y + st.h * 0.5;
+    const cy = st.y + st.h * 0.5 - (5 / DESIGN.S) * scale;
     Object.assign(this.layout, {
       width,
       height,
@@ -802,8 +802,9 @@ export class VocalTractModel {
     // Lungs
     const pL = p.pLung;
     const infl = clamp(1.0 + (0.1 * Math.max(0, -pL)) / 1.6 - (0.07 * Math.max(0, pL)) / 2.6, 0.9, 1.12);
-    const lungLd = { x: 236, y: 850, rx: 150 * infl, ry: 96 * infl };
-    const lungRd = { x: 500, y: 850, rx: 150 * infl, ry: 96 * infl };
+    // Lateral-view lung (both lungs overlap in a median section): posterior & anterior halves
+    const lungLd = { x: 262, y: 792, rx: 74 * infl, ry: 124 * infl };
+    const lungRd = { x: 392, y: 792, rx: 78 * infl, ry: 124 * infl };
     const insetD = { x: 612, y: 560, r: 54 };
 
     const chin = R(504, 404);
@@ -875,7 +876,7 @@ export class VocalTractModel {
       pharynx: { x: wallX(380) + 12, y: 380 },
       larynx: { x: 402, y: 488 + lar },
       folds: { x: insetD.x - insetD.r * 0.7, y: insetD.y - insetD.r * 0.7 },
-      lungs: { x: lungRd.x + lungRd.rx * 0.25, y: lungRd.y - lungRd.ry * 0.45 },
+      lungs: { x: 418, y: 772 },
     };
     this._anchors = {};
     for (const [k, v] of Object.entries(anchorsD)) {

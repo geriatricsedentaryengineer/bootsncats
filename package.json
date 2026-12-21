@@ -7,9 +7,14 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
+    "build:pages": "vite build --base=/bootsncats/",
+    "preview:pages": "vite preview --base=/bootsncats/",
     "clean": "rm -rf dist"
   },
   "devDependencies": {
     "vite": "^8.3.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

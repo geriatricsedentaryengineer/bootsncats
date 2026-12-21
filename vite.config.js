@@ -1,5 +1,10 @@
 import { defineConfig } from 'vite';
 
+// Asset base path.
+//  - Local dev / `npm run build`: './' (relative), so `dist/` works from any folder.
+//  - GitHub Pages project site (https://<user>.github.io/<repo>/): build with
+//    `npm run build:pages` (or `vite build --base=/<repo>/`); the deploy workflow
+//    passes the repository name automatically, so renaming the repo still works.
 export default defineConfig({
   base: './',
   server: {
