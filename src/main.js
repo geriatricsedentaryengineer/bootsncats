@@ -13,6 +13,12 @@ import { BeatPadEngine } from './synth/beatpad-engine.js';
 import { StudioPanel } from './studio/studio-panel.js';
 import { AppShell } from './ui/app-shell.js';
 
+/** Window size (CSS px) at which the UI is drawn at 100%; smaller desktop windows scale down */
+const UI_REF_W = 1650;
+const UI_REF_H = 890;
+/** Never shrink the UI below this, to keep text readable */
+const UI_MIN_SCALE = 0.75;
+
 class BootsNCatsApp {
   constructor() {
     this.canvas = document.getElementById('tract-canvas');
@@ -52,6 +58,12 @@ class BootsNCatsApp {
     this.canvas.height = Math.floor(h * this.dpr);
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
+    // UI density: on landscape desktop windows smaller than the reference size the panels,
+    // text and callout cards scale down together (like browser zoom), so the anatomy keeps
+    // its room. Phones / portrait keep their own layout at full size.
+    const desktop = w >= 900 && h <= w * 1.05;
+    this.uiScale = desktop ? Math.min(1, Math.max(UI_MIN_SCALE, Math.min(w / UI_REF_W, h / UI_REF_H))) : 1;
+    document.documentElement.style.setProperty('--ui-scale', this.uiScale.toFixed(4));
     this._stageKey = '';
     this._syncStage();
   }
@@ -59,10 +71,10 @@ class BootsNCatsApp {
   /** Fit the anatomy into the free stage rectangle between the panels */
   _syncStage() {
     const st = this.shell.getStageRect();
-    const key = `${window.innerWidth}|${window.innerHeight}|${Math.round(st.x)}|${Math.round(st.y)}|${Math.round(st.w)}|${Math.round(st.h)}`;
+    const key = `${window.innerWidth}|${window.innerHeight}|${this.uiScale}|${Math.round(st.x)}|${Math.round(st.y)}|${Math.round(st.w)}|${Math.round(st.h)}`;
     if (key === this._stageKey) return;
     this._stageKey = key;
-    this.model.setViewport(window.innerWidth, window.innerHeight, st);
+    this.model.setViewport(window.innerWidth, window.innerHeight, st, this.uiScale);
     document.documentElement.classList.toggle('is-portrait', this.model.layout.isPortrait);
   }
 

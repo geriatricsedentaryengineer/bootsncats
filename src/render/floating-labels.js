@@ -294,11 +294,12 @@ export class FloatingLabelsRenderer {
     const follow = 1.0 - Math.exp(-safeDt * 14.0);
     this._updateEnv(safeDt, audioTelemetry);
 
-    const leftColX = this.model.toScreen(-0.58, 0).x - 14;
-    const rightColX = this.model.toScreen(0.70, 0).x + 14;
-    const minSpacing = 50;
-    const top = st.y + 44;
-    const bottom = st.y + st.h - 30;
+    const u = lay.uiScale || 1; // UI density (matches the DOM panels' zoom)
+    const leftColX = this.model.toScreen(-0.58, 0).x - 14 * u;
+    const rightColX = this.model.toScreen(0.70, 0).x + 14 * u;
+    const minSpacing = 50 * u;
+    const top = st.y + 44 * u;
+    const bottom = st.y + st.h - 30 * u;
 
     const leftGroup = [];
     const rightGroup = [];
@@ -338,12 +339,12 @@ export class FloatingLabelsRenderer {
         }
       }
       const status = this._getStatus(spec, safeDt, audioTelemetry, grabbed);
-      ctx.font = `600 12.5px ${SANS}`;
+      ctx.font = `600 ${12.5 * u}px ${SANS}`;
       const tw = ctx.measureText(spec.title).width;
-      ctx.font = `400 11.5px ${SANS}`;
+      ctx.font = `400 ${11.5 * u}px ${SANS}`;
       const sw = ctx.measureText(status).width;
-      const w = Math.min(250, Math.max(tw, sw) + 34);
-      const h = 40;
+      const w = Math.min(250 * u, Math.max(tw, sw) + 34 * u);
+      const h = 40 * u;
       const x = isLeft ? s2.x - w : s2.x;
       const y = s2.y - h / 2;
       const edgeX = isLeft ? x + w : x;
@@ -353,13 +354,13 @@ export class FloatingLabelsRenderer {
       ctx.lineWidth = active ? 1.4 : 1;
       ctx.beginPath();
       ctx.moveTo(anchorPt.x, anchorPt.y);
-      const elbowX = isLeft ? edgeX + 18 : edgeX - 18;
+      const elbowX = isLeft ? edgeX + 18 * u : edgeX - 18 * u;
       ctx.lineTo(elbowX, s2.y);
       ctx.lineTo(edgeX, s2.y);
       ctx.stroke();
       ctx.fillStyle = active ? '#0E7C99' : '#18202B';
       ctx.beginPath();
-      ctx.arc(anchorPt.x, anchorPt.y, active ? 4 : 3, 0, Math.PI * 2);
+      ctx.arc(anchorPt.x, anchorPt.y, (active ? 4 : 3) * u, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 1.5;
@@ -367,10 +368,10 @@ export class FloatingLabelsRenderer {
 
       // pill
       ctx.shadowColor = 'rgba(30, 41, 59, 0.10)';
-      ctx.shadowBlur = 14;
-      ctx.shadowOffsetY = 4;
+      ctx.shadowBlur = 14 * u;
+      ctx.shadowOffsetY = 4 * u;
       ctx.fillStyle = active ? '#FFFFFF' : 'rgba(255, 255, 255, 0.92)';
-      roundRect(ctx, x, y, w, h, 14);
+      roundRect(ctx, x, y, w, h, 14 * u);
       ctx.fill();
       ctx.shadowColor = 'transparent';
       ctx.strokeStyle = active ? '#0E7C99' : '#E2E7ED';
@@ -378,15 +379,15 @@ export class FloatingLabelsRenderer {
       ctx.stroke();
       ctx.fillStyle = spec.color || '#18202B';
       ctx.beginPath();
-      ctx.arc(x + 14, y + 14.5, 3.5, 0, Math.PI * 2);
+      ctx.arc(x + 14 * u, y + 14.5 * u, 3.5 * u, 0, Math.PI * 2);
       ctx.fill();
       ctx.textAlign = 'left';
       ctx.fillStyle = '#18202B';
-      ctx.font = `600 12.5px ${SANS}`;
-      ctx.fillText(spec.title, x + 24, y + 18.5, w - 30);
+      ctx.font = `600 ${12.5 * u}px ${SANS}`;
+      ctx.fillText(spec.title, x + 24 * u, y + 18.5 * u, w - 30 * u);
       ctx.fillStyle = active ? '#0E7C99' : '#5B6675';
-      ctx.font = `400 11.5px ${SANS}`;
-      ctx.fillText(status, x + 14, y + 33, w - 22);
+      ctx.font = `400 ${11.5 * u}px ${SANS}`;
+      ctx.fillText(status, x + 14 * u, y + 33 * u, w - 22 * u);
 
       this.hitBoxes.push({ partId: spec.id, x, y, w, h });
     }

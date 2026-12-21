@@ -7,6 +7,10 @@
   padding: 0;
 }
 
+/* UI density set from JS (src/main.js): scales panels, text and controls together */
+:root { --ui-scale: 1; }
+body > *:not(canvas) { zoom: var(--ui-scale); }
+
 html,
 body {
   width: 100%;

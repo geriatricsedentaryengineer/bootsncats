@@ -3059,6 +3059,7 @@ export class BeatboxAnatomicalRenderer {
     const c = this.model.toScreen(a.nx, a.ny);
     const alpha = clamp(this._tag.hold / 0.2, 0, 1);
     const compact = this.model.layout.isPortrait;
+    const u = this.model.layout.uiScale || 1;
     const line1 = `${info.ipa || ''}  ${def.name}`;
     const line2 = info.mechanism || '';
     ctx.save();
@@ -3069,13 +3070,17 @@ export class BeatboxAnatomicalRenderer {
     const w2 = compact ? 0 : ctx.measureText(line2).width;
     const w = Math.max(w1, w2) + 24;
     const h = compact ? 26 : 42;
-    const bx = c.x - w / 2;
-    const by = c.y - 0.16 * this.model.layout.scale - h;
+    const by0 = c.y - 0.16 * this.model.layout.scale - h * u;
     ctx.strokeStyle = '#9AA6B2';
     ctx.beginPath();
-    ctx.moveTo(c.x, by + h);
+    ctx.moveTo(c.x, by0 + h * u);
     ctx.lineTo(c.x, c.y - 4);
     ctx.stroke();
+    // the pill itself is laid out at 1x and scaled to the UI density
+    ctx.translate(c.x, by0);
+    ctx.scale(u, u);
+    const bx = -w / 2;
+    const by = 0;
     ctx.shadowColor = 'rgba(30, 41, 59, 0.16)';
     ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 4;
@@ -3086,11 +3091,11 @@ export class BeatboxAnatomicalRenderer {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `600 12px ${FONT}`;
-    ctx.fillText(line1, c.x, by + (compact ? 17 : 18));
+    ctx.fillText(line1, 0, by + (compact ? 17 : 18));
     if (!compact) {
       ctx.fillStyle = '#BFC8D3';
       ctx.font = `400 11px ${FONT}`;
-      ctx.fillText(line2, c.x, by + 33);
+      ctx.fillText(line2, 0, by + 33);
     }
     ctx.restore();
   }
@@ -3108,38 +3113,40 @@ export class BeatboxAnatomicalRenderer {
     else if (m.performerOverrideId) text = `${text ? `${text} · ` : ''}${m.currentPerformer.label}`;
     if (!text) return;
     const st = m.layout.stage || { x: 0, y: 0, w: m.layout.width };
+    const u = m.layout.uiScale || 1;
     ctx.save();
+    ctx.translate(st.x + st.w / 2, st.y + 6 * u);
+    ctx.scale(u, u);
     ctx.font = `600 12px ${FONT}`;
     const w = ctx.measureText(text).width + 28;
-    const x = st.x + st.w / 2 - w / 2;
-    const y = st.y + 6;
     ctx.fillStyle = C.ink;
-    this._roundRect(ctx, x, y, w, 28, 14);
+    this._roundRect(ctx, -w / 2, 0, w, 28, 14);
     ctx.fill();
     ctx.fillStyle = '#FFFFFF';
     ctx.textAlign = 'center';
-    ctx.fillText(text, st.x + st.w / 2, y + 18.5);
+    ctx.fillText(text, 0, 18.5);
     ctx.restore();
   }
 
   _drawLoopBadges(ctx) {
     if (this.model.partLoops.size === 0) return;
+    const u = this.model.layout.uiScale || 1;
     ctx.save();
-    ctx.font = `600 11px ${FONT}`;
+    ctx.font = `600 ${11 * u}px ${FONT}`;
     for (const [partId, loop] of this.model.partLoops) {
       const a = this.model.getPartAnchorNorm(partId);
       const c = this.model.toScreen(a.nx, a.ny);
-      const bx = c.x + 12;
-      const by = c.y - 14;
+      const bx = c.x + 12 * u;
+      const by = c.y - 14 * u;
       const prog = loop.active ? loop.cursor / Math.max(0.01, loop.duration) : 0;
       const col = loop.recording ? C.red : C.teal;
       ctx.strokeStyle = col;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(bx, by, 7, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (loop.recording ? 1 : prog || 0.01));
+      ctx.arc(bx, by, 7 * u, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (loop.recording ? 1 : prog || 0.01));
       ctx.stroke();
       ctx.fillStyle = col;
-      ctx.fillText(loop.recording ? 'rec' : 'loop', bx + 11, by + 4);
+      ctx.fillText(loop.recording ? 'rec' : 'loop', bx + 11 * u, by + 4 * u);
     }
     ctx.restore();
   }

@@ -258,16 +258,19 @@ export class AppShell {
 
   // ------------------------------------------------------------------------------------------
   _anchorPop(btn) {
+    // getBoundingClientRect is in screen px; the popover's own left/top/size are in its
+    // zoomed (--ui-scale) units, so convert between the two.
+    const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-scale')) || 1;
     const r = btn.getBoundingClientRect();
     this.pop.hidden = false;
-    const pw = this.pop.offsetWidth;
-    const ph = this.pop.offsetHeight;
+    const pw = this.pop.offsetWidth * z;
+    const ph = this.pop.offsetHeight * z;
     let x = r.left;
     let y = r.bottom + 8;
     if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
     x = Math.min(Math.max(8, x), window.innerWidth - pw - 8);
-    this.pop.style.left = `${x}px`;
-    this.pop.style.top = `${Math.max(8, y)}px`;
+    this.pop.style.left = `${x / z}px`;
+    this.pop.style.top = `${Math.max(8, y) / z}px`;
   }
 
   _closePop() {

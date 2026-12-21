@@ -675,11 +675,11 @@ export class VocalTractModel {
   // Layout: the shell gives us a free "stage" rectangle (between the sound card, the pads panel,
   // the header and the dock); the anatomy and its pill labels are fitted inside it.
   // ------------------------------------------------------------------------------------------
-  setViewport(width, height, stage = null) {
+  setViewport(width, height, stage = null, uiScale = 1) {
     const st = stage || { x: 0, y: 0, w: width, h: height };
     const isPortrait = width < 900 || height > width * 1.05;
-    const withLabels = !isPortrait && st.w >= 700;
-    const labelRoom = withLabels ? 380 : 16;
+    const withLabels = !isPortrait && st.w >= 700 * uiScale;
+    const labelRoom = withLabels ? 380 * uiScale : 16;
     // Figure spans design x 100..666 (incl. glottis inset) and y 30..900 -> norm 1.23 x 1.89
     const scale = Math.max(140, Math.min((st.w - labelRoom) / 1.24, (st.h - 12) / 1.89));
     const cx = st.x + st.w * 0.5 - 0.06 * scale;
@@ -690,7 +690,7 @@ export class VocalTractModel {
       stage: st,
       isPortrait,
       withLabels,
-      uiScale: 1,
+      uiScale,
       scale,
       cx,
       cy,
