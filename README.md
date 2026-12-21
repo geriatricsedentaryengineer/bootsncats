@@ -9,38 +9,11 @@ Note: the mic recognizes which sound you made and when. It can't measure the rea
 
 Inspired by [kaloyaan](https://x.com/kaloyaan/status/2122035106600874442)
 
-https://github.com/user-attachments/assets/da2201bc-db70-48f3-a9b2-99e45556dc08
-
 
 ## Run locally
 
-**Prerequisites:** Node.js 20.19+ or 22.12+
-
 1. Install dependencies: `npm install`
-2. Run the app: `npm run dev`, then open http://localhost:3000/
-
-To test a production build locally: `npm run build && npm run preview` (http://localhost:4173/).
-
-## Deploy to GitHub Pages
-
-The site is served at `https://<username>.github.io/bootsncats/`.
-
-1. Push this project to a GitHub repository named `bootsncats` (branch `main`).
-2. On GitHub, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the app and publishes it.
-   You can also run it by hand from the **Actions** tab ("Deploy to GitHub Pages" → *Run workflow*).
-
-The workflow uses the repository name as the base path, so a repo with another name is served at
-`/<repo-name>/` without any code change.
-
-To check the Pages build locally before pushing:
-
-```bash
-npm run build:pages
-npm run preview:pages   # open http://localhost:4173/bootsncats/
-```
-
-GitHub Pages is served over HTTPS, so the microphone features work there too.
+2. Run the app: `npm run dev`
 
 ## License
 
