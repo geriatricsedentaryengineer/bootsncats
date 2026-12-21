@@ -15,6 +15,7 @@ Inspired by [tom thum's ted talk](https://www.youtube.com/watch?v=LqdFL0u2HLY) &
 1. Install dependencies: `npm install`
 2. Run the app: `npm run dev`
 
+
 ## License
 
 MIT
