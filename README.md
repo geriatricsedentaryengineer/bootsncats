@@ -7,7 +7,7 @@ Create with a pad kit and hum keyboard, a sequencer and looper, and a sound desi
 
 Note: the mic recognizes which sound you made and when. It can't measure the real shape of your mouth, so the anatomy shows the best-matching gesture. Mic features need HTTPS or localhost.
 
-Inspired by [kaloyaan](https://x.com/kaloyaan/status/2122035106600874442)
+Inspired by [tom thum's ted talk](https://www.youtube.com/watch?v=LqdFL0u2HLY) & [kaloyaan](https://x.com/kaloyaan/status/2122035106600874442)
 
 
 ## Run locally
